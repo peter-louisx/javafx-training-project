@@ -1,0 +1,102 @@
+package view;
+import controller.ShoeController;
+import javafx.event.*;
+import javafx.geometry.*;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.scene.text.*;
+
+public class ShoeFormView implements EventHandler<ActionEvent>{
+	public BorderPane borderLayout; 
+	public GridPane gridLayout;
+	public Scene scene;
+	
+    public TextField modelInput = new TextField();
+    public TextField brandInput = new TextField();
+    public TextField colorInput = new TextField();
+    public TextField priceInput = new TextField();
+    public Button saveButton = new Button("Save");
+    public Button backButton = new Button("Back");
+    
+    public boolean successSubmit = false;
+    
+    public ShoeController shoeController;
+
+
+	public ShoeFormView() {
+		borderLayout = new BorderPane();
+		scene = new Scene(borderLayout,800,400);
+		shoeController = new ShoeController();
+		initView();
+	}
+	
+	public void initView() {
+		VBox form = initForm();
+		gridLayout = new GridPane();
+		gridLayout.add(form, 0, 0);
+		borderLayout.setCenter(gridLayout);
+	}
+	
+	public VBox initForm() {
+		VBox form = new VBox(10);
+		form.setMinWidth(800);
+		form.setPadding(new Insets(20));
+		
+		HBox titleContainer = new HBox();
+		titleContainer.setMargin(titleContainer, new Insets(0, 0, 10, 0));
+		
+		Text title = new Text("Form Sepatu");	
+		title.setFont(Font.font(null, FontWeight.BOLD, 24));
+		
+		
+//		form.setBackground(new Background(new BackgroundFill(
+//		        Color.LIGHTBLUE, CornerRadii.EMPTY, Insets.EMPTY
+//		)));
+		
+		saveButton.addEventHandler(ActionEvent.ACTION, this);
+		
+		
+		HBox formButtons = new HBox(10);
+		formButtons.getChildren().addAll(saveButton, backButton);
+		titleContainer.getChildren().addAll(title);
+		titleContainer.setAlignment(Pos.CENTER);
+	
+		
+		form.getChildren().addAll(
+			titleContainer,
+			new Label("Model sepatu:"), modelInput,
+			new Label("Brand sepatu:"), brandInput, 
+			new Label("Color sepatu:"), colorInput, 
+			new Label("Price sepatu:"), priceInput, 
+			formButtons
+		);
+		
+		
+		if(successSubmit) {
+			form.getChildren().addAll(new Label("Submit Success"));
+		}
+		
+		return form;
+	}
+	
+	
+	@Override
+	public void handle(ActionEvent event) {
+		if(event.getSource() == saveButton) {
+			String model = modelInput.getText();
+			String brand = brandInput.getText();
+			String color = colorInput.getText();
+			int price =  Integer.parseInt(priceInput.getText());
+			shoeController.createShoe(model, brand, color, price);
+			modelInput.clear(); brandInput.clear(); colorInput.clear(); priceInput.clear();
+			successSubmit = true;
+			initView();
+		}
+		
+	}
+
+}
