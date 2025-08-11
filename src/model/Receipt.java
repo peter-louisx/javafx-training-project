@@ -1,5 +1,6 @@
 package model;
 
+import java.security.SecureRandom;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -63,9 +64,20 @@ public class Receipt extends Database {
 	    }
 	}
 	
+  private String generateReceiptCode() {
+    	String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    	SecureRandom random = new SecureRandom();
+    	
+        StringBuilder sb = new StringBuilder(10);
+        for (int i = 0; i < 10; i++) {
+            sb.append(CHARACTERS.charAt(random.nextInt(CHARACTERS.length())));
+        }
+        return sb.toString();
+    }
+	
 	public String createID(String id) {
 		if(!id.isEmpty()) return id;
-		return CodeGenerator.generateReceiptCode();
+		return generateReceiptCode();
 	}
 
 	
@@ -73,32 +85,15 @@ public class Receipt extends Database {
 		return id;
 	}
 	
-	public void setId(String id) {
-		this.id = id;
-	}
-	
 	public String getShoeCode() {
 		return shoeCode;
-	}
-	
-	public void setShoeCode(String shoeCode) {
-		this.shoeCode = shoeCode;
 	}
 	
 	public int getQuantity() {
 		return quantity;
 	}
 	
-	public void setQuantity(int quantity) {
-		this.quantity = quantity;
-	}
-	
 	public int getTotal_payment() {
 		return totalPayment;
 	}
-	
-	public void setTotal_payment(int total_payment) {
-		this.totalPayment = total_payment;
-	}
-
 }

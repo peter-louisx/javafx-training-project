@@ -17,9 +17,10 @@ import javafx.collections.FXCollections;
 public class ShoesListView implements EventHandler<ActionEvent>{
 	public BorderPane borderLayout; 
 	
+	private Consumer<Shoe> onEdit;
+	
 	public GridPane gridLayout;
 	public Scene scene;
-	private TableView<Shoe> table = new TableView<>();
     public ShoeController shoeController = new ShoeController();
     public ReceiptController receiptController = new ReceiptController();
     
@@ -34,10 +35,66 @@ public class ShoesListView implements EventHandler<ActionEvent>{
     public TextField priceInput = new TextField();
     
     public TextField quantityInput = new TextField();
+    
+    private boolean succesSubmit = false;
+    private Receipt receiptInfo;
 
 	public ShoesListView(Consumer<Shoe> onEdit) {
+		this.onEdit = onEdit;
 		borderLayout = new BorderPane();
 		scene = new Scene(borderLayout,800,700);
+        initView();
+	}
+	
+	
+	public void initView() {
+		VBox mainContainer = new VBox(10);
+		HBox navigationsContainer = new HBox(10);
+		HBox titleContainer = new HBox();
+		Text title = new Text("Toko Sepatu BNCC");
+		title.setFont(Font.font(null, FontWeight.BOLD, 24));
+		titleContainer.getChildren().add(title);
+		titleContainer.setAlignment(Pos.CENTER);
+		
+		
+		VBox form = initForm();
+		TableView<Shoe> table = initTable();
+		gridLayout = new GridPane();
+		
+		navigationsContainer.getChildren().addAll(shoeFormNavigate, transactionsNavigate);
+		navigationsContainer.setAlignment(Pos.CENTER);
+	
+		mainContainer.setMinWidth(800);
+		mainContainer.setPadding(new Insets(20));
+		mainContainer.getChildren().addAll(titleContainer, form);
+		
+		if(this.succesSubmit) {
+			mainContainer.getChildren().add(successCheckoutMessage());
+		}
+		
+		mainContainer.getChildren().addAll(table, navigationsContainer);
+		
+		gridLayout.add(mainContainer, 0, 0);
+		borderLayout.setCenter(gridLayout);
+	}
+	
+	public VBox successCheckoutMessage() {
+		VBox textContainer = new VBox();
+		textContainer.setPadding(new Insets(20));
+		Text success = new Text("Pembelian Berhasil");
+		Text successInfo = new Text("File Struk disimpan dengan nama: 'Receipt - " + receiptInfo.getId() + "'");
+	
+		success.setFont(Font.font(null, FontWeight.BOLD, 20));
+		successInfo.setFont(Font.font(null, FontWeight.BOLD, 20));
+		textContainer.getChildren().addAll(success, successInfo);
+		textContainer.setAlignment(Pos.CENTER);
+		
+		return textContainer;
+		
+	}
+	
+	public TableView<Shoe> initTable() {
+		TableView<Shoe> table = new TableView<>();
 		
 		TableColumn<Shoe, String> codeCol = new TableColumn<>("Code");
         codeCol.setCellValueFactory(new PropertyValueFactory<>("code"));
@@ -106,38 +163,11 @@ public class ShoesListView implements EventHandler<ActionEvent>{
             return row;
         });
         
-        initView();
+        return table;
 	}
-	
-	
-	public void initView() {
-		VBox mainContainer = new VBox(10);
-		HBox navigationsContainer = new HBox(10);
-		HBox titleContainer = new HBox();
-		
-		Text title = new Text("Toko Sepatu BNCC");
-		title.setFont(Font.font(null, FontWeight.BOLD, 24));
-		titleContainer.getChildren().add(title);
-		titleContainer.setAlignment(Pos.CENTER);
-		
-		
-		VBox form = initForm();
-		gridLayout = new GridPane();
-		
-		navigationsContainer.getChildren().addAll(shoeFormNavigate, transactionsNavigate);
-		navigationsContainer.setAlignment(Pos.CENTER);
-	
-		mainContainer.setMinWidth(800);
-		mainContainer.setPadding(new Insets(20));
-		mainContainer.getChildren().addAll(titleContainer, form, table, navigationsContainer);
-		
-		gridLayout.add(mainContainer, 0, 0);
-		borderLayout.setCenter(gridLayout);
-	}
-	
 	
 	public VBox initForm() {
-		VBox form = new VBox(10);
+		VBox form = new VBox(5);
 		form.setMinWidth(720);
 		
 		
@@ -176,7 +206,9 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 			String code = codeInput.getText();
 			int price =  Integer.parseInt(priceInput.getText());
 			int quantity = Integer.parseInt(quantityInput.getText());			
-			receiptController.checkout(code, quantity, quantity * price);
+			this.receiptInfo = receiptController.checkout(code, quantity, quantity * price);
+			succesSubmit = true;
+			initView();
 		}
 	}
 }

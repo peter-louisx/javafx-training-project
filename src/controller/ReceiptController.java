@@ -20,7 +20,7 @@ public class ReceiptController {
 		return (new Receipt()).getAllReceipt();
 	}
 	
-	public boolean checkout(String shoeCode, int quantity, int totalPayment) {
+	public Receipt checkout(String shoeCode, int quantity, int totalPayment) {
 		Receipt receipt = new Receipt("", shoeCode, quantity, totalPayment);
 		
 	    try (FileWriter writer = new FileWriter("Receipt - " + receipt.getId())) {
@@ -28,9 +28,11 @@ public class ReceiptController {
         } catch (IOException e) {
             System.out.println("Error writing file: " + e.getMessage());
         }
+	    
+	    receipt.insert();
 	  
 		  
-		return receipt.insert();
+		return receipt;
 	}
 	
 }
