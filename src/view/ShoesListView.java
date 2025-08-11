@@ -23,8 +23,9 @@ public class ShoesListView implements EventHandler<ActionEvent>{
     public ShoeController shoeController = new ShoeController();
     public ReceiptController receiptController = new ReceiptController();
     
-    public Button shoeFormNavigate = new Button("Create");
-    public Button checkoutButton = new Button("Buy");
+    public Button shoeFormNavigate = new Button("Masukkan Sepatu");
+    public Button transactionsNavigate = new Button("Lihat semua Transaksi");
+    public Button checkoutButton = new Button("Beli Sepatu");
     
     public TextField codeInput = new TextField();
     public TextField modelInput = new TextField();
@@ -111,16 +112,27 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 	
 	public void initView() {
 		VBox mainContainer = new VBox(10);
+		HBox navigationsContainer = new HBox(10);
+		HBox titleContainer = new HBox();
+		
+		Text title = new Text("Toko Sepatu BNCC");
+		title.setFont(Font.font(null, FontWeight.BOLD, 24));
+		titleContainer.getChildren().add(title);
+		titleContainer.setAlignment(Pos.CENTER);
+		
+		
 		VBox form = initForm();
 		gridLayout = new GridPane();
+		
+		navigationsContainer.getChildren().addAll(shoeFormNavigate, transactionsNavigate);
+		navigationsContainer.setAlignment(Pos.CENTER);
 	
 		mainContainer.setMinWidth(800);
 		mainContainer.setPadding(new Insets(20));
-		mainContainer.getChildren().addAll(form, shoeFormNavigate, table);
+		mainContainer.getChildren().addAll(titleContainer, form, table, navigationsContainer);
 		
 		gridLayout.add(mainContainer, 0, 0);
 		borderLayout.setCenter(gridLayout);
-		
 	}
 	
 	
@@ -128,11 +140,18 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 		VBox form = new VBox(10);
 		form.setMinWidth(720);
 		
+		
 		checkoutButton.addEventHandler(ActionEvent.ACTION, this);
 		
 		HBox formButtons = new HBox(10);
 		formButtons.getChildren().addAll(checkoutButton);
+		formButtons.setAlignment(Pos.BASELINE_RIGHT);
 		
+		
+		//top, right, bottom, left
+		form.setMargin(formButtons, new Insets(0,0,10,0));
+		
+		codeInput.setDisable(true);
 		modelInput.setDisable(true);
 		brandInput.setDisable(true);
 		colorInput.setDisable(true);

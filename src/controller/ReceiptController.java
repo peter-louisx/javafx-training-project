@@ -3,7 +3,6 @@ import model.Receipt;
 import java.io.FileWriter;
 import java.io.IOException;
 
-
 public class ReceiptController {
 	
 	private String createReceiptContent(Receipt info) {
@@ -24,7 +23,7 @@ public class ReceiptController {
 	public boolean checkout(String shoeCode, int quantity, int totalPayment) {
 		Receipt receipt = new Receipt("", shoeCode, quantity, totalPayment);
 		
-	    try (FileWriter writer = new FileWriter("Receipt " + receipt.getId())) {
+	    try (FileWriter writer = new FileWriter("Receipt - " + receipt.getId())) {
             writer.write(createReceiptContent(receipt));
         } catch (IOException e) {
             System.out.println("Error writing file: " + e.getMessage());

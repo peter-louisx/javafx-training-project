@@ -20,7 +20,7 @@ public class TransactionsView {
 	public Scene scene;
 	private TableView<Receipt> table = new TableView<>();
 	public ReceiptController receiptController = new ReceiptController();
-	public Button backButton = new Button("Balik");
+	public Button backButton = new Button("Balik ke Halaman Utama");
 	
 	public TransactionsView() {
 		borderLayout = new BorderPane();

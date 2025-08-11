@@ -24,7 +24,7 @@ public class ShoeFormView implements EventHandler<ActionEvent>{
     public TextField priceInput = new TextField();
     public Button saveButton = new Button("Simpan");
     public Button deleteButton = new Button("Hapus");
-    public Button backButton = new Button("Balik");
+    public Button backButton = new Button("Balik ke Halaman Utama");
     
     public boolean successSubmit = false;
     
@@ -78,12 +78,16 @@ public class ShoeFormView implements EventHandler<ActionEvent>{
 		
 		HBox formButtons = new HBox(10);
 		formButtons.getChildren().add(saveButton);
-		formButtons.getChildren().add(backButton);
 		
 		if(formType.equals("update")) {
 			formButtons.getChildren().add(deleteButton);
 			deleteButton.addEventHandler(ActionEvent.ACTION, this);
 		}
+		
+		
+		formButtons.getChildren().add(backButton);
+		
+		formButtons.setAlignment(Pos.CENTER);
 		
 		titleContainer.getChildren().addAll(title);
 		titleContainer.setAlignment(Pos.CENTER);

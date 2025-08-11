@@ -17,8 +17,7 @@ public class Main extends Application {
 	public void start(Stage primaryStage) {
 		try {
 			mainStage = primaryStage;
-//			navigateShoeList();
-			navigateTransactionsView();
+			navigateShoeList();
 			mainStage.show();
 		} catch(Exception e) {
 			e.printStackTrace();
@@ -32,6 +31,9 @@ public class Main extends Application {
 		mainStage.setScene(shoesList.scene);
 		shoesList.shoeFormNavigate.setOnMouseClicked(event -> {
 			navigateShoeForm();
+		});
+		shoesList.transactionsNavigate.setOnMouseClicked(event -> {
+			navigateTransactionsView();
 		});
 	}
 	
