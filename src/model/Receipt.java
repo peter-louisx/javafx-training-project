@@ -11,6 +11,8 @@ public class Receipt extends Database {
 	
 	public Receipt(String shoeCode, int quantity, int totalPayment) {
 		super();
+		this.id = createID();
+		System.out.println(id);
 		this.shoeCode = shoeCode;
 		this.quantity = quantity;
 		this.totalPayment = totalPayment;
@@ -19,11 +21,12 @@ public class Receipt extends Database {
 	public boolean insert() {
 	    try {
 	        PreparedStatement query = db.prepareStatement(
-	            "INSERT INTO receipts (shoeCode, quantity, total_payment) VALUES (?, ?, ?)"
+	            "INSERT INTO receipts (id, shoe_code, quantity, total_payment) VALUES (?, ?, ?, ?)"
 	        );
-	        query.setString(1, shoeCode);
-	        query.setInt(2, quantity);
-	        query.setInt(3, totalPayment);
+	        query.setString(1, id);
+	        query.setString(2, shoeCode);
+	        query.setInt(3, quantity);
+	        query.setInt(4, totalPayment);
 
 	        query.executeUpdate();
 	        return true;
@@ -31,6 +34,10 @@ public class Receipt extends Database {
 	    	System.out.println(e.getMessage());
 	        return false;
 	    }
+	}
+	
+	public String createID() {
+		return CodeGenerator.generateReceiptCode();
 	}
 
 	

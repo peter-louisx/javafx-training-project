@@ -1,8 +1,9 @@
 package view;
 import java.util.function.Consumer;
 
-import controller.ShoeController;
+import controller.*;
 import model.Shoe;
+import model.Receipt;
 import javafx.event.*;
 import javafx.geometry.*;
 import javafx.scene.Scene;
@@ -20,10 +21,12 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 	public Scene scene;
 	private TableView<Shoe> table = new TableView<>();
     public ShoeController shoeController = new ShoeController();
+    public ReceiptController receiptController = new ReceiptController();
     
     public Button shoeFormNavigate = new Button("Create");
     public Button checkoutButton = new Button("Buy");
     
+    public TextField codeInput = new TextField();
     public TextField modelInput = new TextField();
     public TextField brandInput = new TextField();
     public TextField colorInput = new TextField();
@@ -92,7 +95,8 @@ public class ShoesListView implements EventHandler<ActionEvent>{
             row.setOnMouseClicked(event -> {
                 if (!row.isEmpty() && event.getClickCount() == 1) {
                     Shoe clickedShoe = row.getItem();
-                    modelInput.setText(clickedShoe.getCode());
+                    codeInput.setText(clickedShoe.getCode());
+                    modelInput.setText(clickedShoe.getModel());
                     brandInput.setText(clickedShoe.getBrand());
                     colorInput.setText(clickedShoe.getColor());
                     priceInput.setText(String.valueOf(clickedShoe.getPrice()));
@@ -110,7 +114,6 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 		VBox form = initForm();
 		gridLayout = new GridPane();
 	
-		
 		mainContainer.setMinWidth(800);
 		mainContainer.setPadding(new Insets(20));
 		mainContainer.getChildren().addAll(form, shoeFormNavigate, table);
@@ -136,6 +139,7 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 		priceInput.setDisable(true);
 		
 		form.getChildren().addAll(
+			new Label("Kode sepatu:"), codeInput,
 			new Label("Model sepatu:"), modelInput,
 			new Label("Brand sepatu:"), brandInput, 
 			new Label("Color sepatu:"), colorInput, 
@@ -150,14 +154,10 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 	@Override
 	public void handle(ActionEvent event) {
 		if(event.getSource() == checkoutButton) {
-			String model = modelInput.getText();
-			String brand = brandInput.getText();
-			String color = colorInput.getText();
+			String code = codeInput.getText();
 			int price =  Integer.parseInt(priceInput.getText());
-			int quantity = Integer.parseInt(quantityInput.getText());
-			
-			
-			
+			int quantity = Integer.parseInt(quantityInput.getText());			
+			receiptController.checkout(code, quantity, quantity * price);
 		}
 	}
 }
