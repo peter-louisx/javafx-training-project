@@ -17,6 +17,7 @@ public class Main extends Application {
 	public void start(Stage primaryStage) {
 		try {
 			mainStage = primaryStage;
+			mainStage.setTitle("BNCCShoe");
 			navigateShoeList();
 			mainStage.show();
 		} catch(Exception e) {

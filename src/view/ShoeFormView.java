@@ -12,9 +12,12 @@ import javafx.scene.layout.*;
 import javafx.scene.text.*;
 
 public class ShoeFormView implements EventHandler<ActionEvent>{
-	public BorderPane borderLayout; 
+	public BorderPane borderLayout;
+	
 	public GridPane gridLayout;
+	
 	public Scene scene;
+	
 	public String formType;
 	public String shoeCode;
 	
@@ -22,11 +25,16 @@ public class ShoeFormView implements EventHandler<ActionEvent>{
     public TextField brandInput = new TextField();
     public TextField colorInput = new TextField();
     public TextField priceInput = new TextField();
+    
+    
     public Button saveButton = new Button("Simpan");
     public Button deleteButton = new Button("Hapus");
     public Button backButton = new Button("Balik ke Halaman Utama");
     
     public boolean successSubmit = false;
+    public String successMessage = "";
+    
+    public boolean shoeDeleted = false;
     
     public ShoeController shoeController = new ShoeController();
 
@@ -54,8 +62,27 @@ public class ShoeFormView implements EventHandler<ActionEvent>{
 	public void initView() {
 		VBox form = initForm();
 		gridLayout = new GridPane();
-		gridLayout.add(form, 0, 0);
+		
+		if(successSubmit) {
+			gridLayout.add(initSuccessMessage(), 0, 0);
+		} else {
+			gridLayout.add(form, 0, 0);
+		}
+		
 		borderLayout.setCenter(gridLayout);
+	}
+	
+	public VBox initSuccessMessage() {
+		VBox successContainer = new VBox(10);
+		Text successMessage = new Text(this.successMessage);
+		
+		successContainer.setMinWidth(800);
+		successContainer.setMinHeight(400);
+		successMessage.setFont(Font.font(null, FontWeight.BOLD, 24));
+		successContainer.setAlignment(Pos.CENTER);
+		successContainer.getChildren().addAll(successMessage, backButton);
+		
+		return successContainer;
 	}
 	
 	public VBox initForm() {
@@ -92,13 +119,12 @@ public class ShoeFormView implements EventHandler<ActionEvent>{
 		titleContainer.getChildren().addAll(title);
 		titleContainer.setAlignment(Pos.CENTER);
 	
-		
 		form.getChildren().addAll(
 			titleContainer,
 			new Label("Model sepatu:"), modelInput,
 			new Label("Brand sepatu:"), brandInput, 
-			new Label("Color sepatu:"), colorInput, 
-			new Label("Price sepatu:"), priceInput, 
+			new Label("Warna sepatu:"), colorInput, 
+			new Label("Harga sepatu:"), priceInput, 
 			formButtons
 		);
 		
@@ -122,8 +148,10 @@ public class ShoeFormView implements EventHandler<ActionEvent>{
 			if(formType.equals("add")) {
 				shoeController.createShoe(model, brand, color, price);
 				modelInput.clear(); brandInput.clear(); colorInput.clear(); priceInput.clear();
+				successMessage = "Sepatu Berhasil Ditambahkan";
 			} else {
 				shoeController.updateShoe(this.shoeCode, model, brand, color, price);
+				successMessage = "Detail Sepatu Berhasil Diubah";
 			}
 			
 			successSubmit = true;
@@ -131,7 +159,9 @@ public class ShoeFormView implements EventHandler<ActionEvent>{
 		} else if(event.getSource() == deleteButton) {
 			shoeController.deleteShoe(this.shoeCode);
 			successSubmit = true;
-			backButton.fire();
+			shoeDeleted = true;
+			successMessage = "Sepatu " + this.shoeCode + " Berhasil Dihapus";
+			initView();
 		}
 		
 	}

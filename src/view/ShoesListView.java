@@ -7,12 +7,12 @@ import model.Receipt;
 import javafx.event.*;
 import javafx.geometry.*;
 import javafx.scene.Scene;
-import javafx.scene.paint.Color;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.text.*;
 import javafx.collections.FXCollections;
+import javafx.scene.control.ScrollPane;
 
 public class ShoesListView implements EventHandler<ActionEvent>{
 	public BorderPane borderLayout; 
@@ -35,6 +35,11 @@ public class ShoesListView implements EventHandler<ActionEvent>{
     public TextField priceInput = new TextField();
     
     public TextField quantityInput = new TextField();
+    public TextField moneyPayedInput = new TextField();
+    
+   
+    Text totalPaymentText = new Text("Jumlah yang harus dibayar: ");
+    
     
     private boolean succesSubmit = false;
     private Receipt receiptInfo;
@@ -43,6 +48,18 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 		this.onEdit = onEdit;
 		borderLayout = new BorderPane();
 		scene = new Scene(borderLayout,800,700);
+		
+		quantityInput.textProperty().addListener((observable, oldValue, newValue) -> {
+		     try {
+		        int currQuantity = Integer.parseInt(newValue);
+		        int currPrice = Integer.parseInt(priceInput.getText());
+		        String res = String.valueOf(currQuantity * currPrice);
+		        totalPaymentText.setText("Jumlah yang harus dibayar: " + res);
+	        } catch (NumberFormatException e) {
+	        	System.out.println("Value is not a number");
+	        }
+		});
+		
         initView();
 	}
 	
@@ -51,7 +68,7 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 		VBox mainContainer = new VBox(10);
 		HBox navigationsContainer = new HBox(10);
 		HBox titleContainer = new HBox();
-		Text title = new Text("Toko Sepatu BNCC");
+		Text title = new Text("BNCCShoe");
 		title.setFont(Font.font(null, FontWeight.BOLD, 24));
 		titleContainer.getChildren().add(title);
 		titleContainer.setAlignment(Pos.CENTER);
@@ -73,8 +90,11 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 		}
 		
 		mainContainer.getChildren().addAll(table, navigationsContainer);
+	
+		ScrollPane scrollPane = new ScrollPane(mainContainer);
 		
-		gridLayout.add(mainContainer, 0, 0);
+		gridLayout.add(scrollPane, 0, 0);
+		
 		borderLayout.setCenter(gridLayout);
 	}
 	
@@ -130,7 +150,7 @@ public class ShoesListView implements EventHandler<ActionEvent>{
                     onEdit.accept(shoe);                    
                 });
 
-                pane.getChildren().addAll( btnEdit);
+                pane.getChildren().addAll(btnEdit);
             }
             
             protected void updateItem(Void item, boolean empty) {
@@ -177,6 +197,9 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 		formButtons.getChildren().addAll(checkoutButton);
 		formButtons.setAlignment(Pos.BASELINE_RIGHT);
 		
+		totalPaymentText.setFont(Font.font(null, FontWeight.BOLD, 16));
+	
+		
 		
 		//top, right, bottom, left
 		form.setMargin(formButtons, new Insets(0,0,10,0));
@@ -194,6 +217,8 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 			new Label("Color sepatu:"), colorInput, 
 			new Label("Price sepatu:"), priceInput, 
 			new Label("Kuantitas sepatu:"), quantityInput, 
+			new Label("Jumlah uang yang dibayarkan: "), moneyPayedInput,
+			totalPaymentText,
 			formButtons
 		);
 		
@@ -205,9 +230,22 @@ public class ShoesListView implements EventHandler<ActionEvent>{
 		if(event.getSource() == checkoutButton) {
 			String code = codeInput.getText();
 			int price =  Integer.parseInt(priceInput.getText());
-			int quantity = Integer.parseInt(quantityInput.getText());			
-			this.receiptInfo = receiptController.checkout(code, quantity, quantity * price);
+			int quantity = Integer.parseInt(quantityInput.getText());	
+			int moneyPayed = Integer.parseInt(moneyPayedInput.getText());
+			
+			
+			if(moneyPayed < quantity * price) {
+				System.out.println("Jumlah tidak cukup");
+				return;
+			}
+			
+			this.receiptInfo = receiptController.checkout(code, quantity, quantity * price, moneyPayed);
 			succesSubmit = true;
+			
+			codeInput.setText(""); modelInput.setText(""); brandInput.setText(""); colorInput.setText("");
+			priceInput.setText(""); quantityInput.setText(""); moneyPayedInput.setText("");
+			totalPaymentText.setText("Jumlah yang harus dibayar: ");
+			
 			initView();
 		}
 	}

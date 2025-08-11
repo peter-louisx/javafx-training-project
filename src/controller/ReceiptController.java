@@ -4,15 +4,26 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 public class ReceiptController {
-	
 	private String createReceiptContent(Receipt info) {
 		String content = "";
-		content += "Toko Sepatu BNCC" + "\n";
+		int totalChange = info.getTotal_payed() - info.getTotal_payment();
+		
+		content += "BNCCShoe \n";
+		content += "╭━━╮╭━╮╱╭╮╭━━━┳━━━┳━━━┳╮\n";
+		content += "┃╭╮┃┃┃╰╮┃┃┃╭━╮┃╭━╮┃╭━╮┃┃\n";
+		content += "┃╰╯╰┫╭╮╰╯┃┃┃╱╰┫┃╱╰┫╰━━┫╰━┳━━┳━━╮\n";
+		content += "┃╭━╮┃┃╰╮┃┃┃┃╱╭┫┃╱╭╋━━╮┃╭╮┃╭╮┃┃━┫\n";
+		content += "┃╰━╯┃┃╱┃┃┃┃╰━╯┃╰━╯┃╰━╯┃┃┃┃╰╯┃┃━┫\n";
+		content += "╰━━━┻╯╱╰━╯╰━━━┻━━━┻━━━┻╯╰┻━━┻━━╯\n";
 		content += "====================== \n";
+		content += "Kode Transaksi: " + info.getId() + "\n";
 		content += "Kode Sepatu: " + info.getShoeCode()  + "\n";
 		content += "Jumlah: " + info.getQuantity() + "\n";
  		content += "Total Pembayaran: " + info.getTotal_payment() + "\n";
-		content += "Terima kasih atas pembayaran anda";
+ 		content += "Jumlah Yang Dibayarkan: " + info.getTotal_payed() + "\n";
+ 		content += "Total Kembalian: " + totalChange + "\n";
+ 		content += "====================== \n";
+ 		content += "Terima kasih atas pembayaran anda";
 		return content;	
 	}
 	
@@ -20,8 +31,8 @@ public class ReceiptController {
 		return (new Receipt()).getAllReceipt();
 	}
 	
-	public Receipt checkout(String shoeCode, int quantity, int totalPayment) {
-		Receipt receipt = new Receipt("", shoeCode, quantity, totalPayment);
+	public Receipt checkout(String shoeCode, int quantity, int totalPayment, int moneyPayed) {
+		Receipt receipt = new Receipt("", shoeCode, quantity, totalPayment, moneyPayed);
 		
 	    try (FileWriter writer = new FileWriter("Receipt - " + receipt.getId())) {
             writer.write(createReceiptContent(receipt));
@@ -30,8 +41,7 @@ public class ReceiptController {
         }
 	    
 	    receipt.insert();
-	  
-		  
+	 
 		return receipt;
 	}
 	

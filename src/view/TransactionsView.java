@@ -29,25 +29,27 @@ public class TransactionsView {
 		
 		TableColumn<Receipt, String> idCol = new TableColumn<>("ID");
 		idCol.setCellValueFactory(new PropertyValueFactory<>("id"));
-		idCol.setPrefWidth(158);
+		idCol.setPrefWidth(118);
 
         TableColumn<Receipt, String> shoeCodeCol = new TableColumn<>("Kode Sepatu");
         shoeCodeCol.setCellValueFactory(new PropertyValueFactory<>("shoeCode"));
-        shoeCodeCol.setPrefWidth(200);
+        shoeCodeCol.setPrefWidth(160);
 
         TableColumn<Receipt, String> quantityCol = new TableColumn<>("Kuantitas");
         quantityCol.setCellValueFactory(new PropertyValueFactory<>("quantity"));
-        quantityCol.setPrefWidth(200);
+        quantityCol.setPrefWidth(160);
 
         TableColumn<Receipt, String> totalPaymentCol = new TableColumn<>("Total Pembayaran");
         totalPaymentCol.setCellValueFactory(new PropertyValueFactory<>("total_payment"));
-        totalPaymentCol.setPrefWidth(200);
+        totalPaymentCol.setPrefWidth(160);
         
-        
+        TableColumn<Receipt, String> totalPayedCol = new TableColumn<>("Total Dibayarkan");
+        totalPayedCol.setCellValueFactory(new PropertyValueFactory<>("total_payed"));
+        totalPayedCol.setPrefWidth(160);
         
         Receipt receipts[] = receiptController.getTransactions();
         
-        table.getColumns().addAll(idCol, shoeCodeCol, quantityCol, totalPaymentCol);
+        table.getColumns().addAll(idCol, shoeCodeCol, quantityCol, totalPaymentCol, totalPayedCol);
         table.setItems(FXCollections.observableArrayList(receipts));  
         
         initView();
@@ -59,6 +61,7 @@ public class TransactionsView {
 		mainContainer.setMinWidth(800);
 		mainContainer.setPadding(new Insets(20));
 		mainContainer.getChildren().addAll(backButton, table);
+		mainContainer.setAlignment(Pos.CENTER);
 		gridLayout.add(mainContainer, 0, 0);
 		borderLayout.setCenter(gridLayout);
 		

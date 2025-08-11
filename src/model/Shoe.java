@@ -31,7 +31,7 @@ public class Shoe extends Database {
 	private String createCode(String code) {
 		if(!code.isBlank()) return code;
 		
-		String firstChar = model.substring(0, 1).toUpperCase();
+		String firstChar = brand.substring(0, 1).toUpperCase();
 	    int nextNumber = 1;
 
 	    try {

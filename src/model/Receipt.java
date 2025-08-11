@@ -11,13 +11,15 @@ public class Receipt extends Database {
 	private String shoeCode;
 	private int quantity;
 	private int totalPayment;
+	private int totalPayed;
 	
-	public Receipt(String id, String shoeCode, int quantity, int totalPayment) {
+	public Receipt(String id, String shoeCode, int quantity, int totalPayment, int totalPayed) {
 		super();
 		this.id = createID(id);
 		this.shoeCode = shoeCode;
 		this.quantity = quantity;
 		this.totalPayment = totalPayment;
+		this.totalPayed = totalPayed;
 	}
 	
 	public Receipt() {};
@@ -35,7 +37,8 @@ public class Receipt extends Database {
 	                rs.getString("id"),
 	                rs.getString("shoe_code"),
 	                rs.getInt("quantity"),
-	                rs.getInt("total_payment")
+	                rs.getInt("total_payment"),
+	                rs.getInt("total_payed")
 	            ));
 	        }
 	    } catch (SQLException e) {
@@ -49,13 +52,13 @@ public class Receipt extends Database {
 	public boolean insert() {
 	    try {
 	        PreparedStatement query = db.prepareStatement(
-	            "INSERT INTO receipts (id, shoe_code, quantity, total_payment) VALUES (?, ?, ?, ?)"
+	            "INSERT INTO receipts (id, shoe_code, quantity, total_payment, total_payed) VALUES (?, ?, ?, ?, ?)"
 	        );
 	        query.setString(1, id);
 	        query.setString(2, shoeCode);
 	        query.setInt(3, quantity);
 	        query.setInt(4, totalPayment);
-
+	        query.setInt(5, totalPayed);
 	        query.executeUpdate();
 	        return true;
 	    } catch (SQLException e) {
@@ -69,9 +72,11 @@ public class Receipt extends Database {
     	SecureRandom random = new SecureRandom();
     	
         StringBuilder sb = new StringBuilder(10);
+        
         for (int i = 0; i < 10; i++) {
             sb.append(CHARACTERS.charAt(random.nextInt(CHARACTERS.length())));
         }
+        
         return sb.toString();
     }
 	
@@ -95,5 +100,9 @@ public class Receipt extends Database {
 	
 	public int getTotal_payment() {
 		return totalPayment;
+	}
+	
+	public int getTotal_payed() {
+		return totalPayed;
 	}
 }
