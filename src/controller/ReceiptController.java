@@ -17,8 +17,12 @@ public class ReceiptController {
 		return content;	
 	}
 	
+	public Receipt[] getTransactions() {
+		return (new Receipt()).getAllReceipt();
+	}
+	
 	public boolean checkout(String shoeCode, int quantity, int totalPayment) {
-		Receipt receipt = new Receipt(shoeCode, quantity, totalPayment);
+		Receipt receipt = new Receipt("", shoeCode, quantity, totalPayment);
 		
 	    try (FileWriter writer = new FileWriter("Receipt " + receipt.getId())) {
             writer.write(createReceiptContent(receipt));

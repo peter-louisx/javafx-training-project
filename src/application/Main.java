@@ -11,13 +11,14 @@ public class Main extends Application {
 	private  Stage mainStage;
 	private  ShoeFormView shoeForm;
 	private  ShoesListView shoesList;
-	private static TransactionsView transactionsView = new TransactionsView();
+	private static TransactionsView transactionsView;
 	
 	@Override
 	public void start(Stage primaryStage) {
 		try {
 			mainStage = primaryStage;
-			navigateShoeList();
+//			navigateShoeList();
+			navigateTransactionsView();
 			mainStage.show();
 		} catch(Exception e) {
 			e.printStackTrace();
@@ -31,6 +32,14 @@ public class Main extends Application {
 		mainStage.setScene(shoesList.scene);
 		shoesList.shoeFormNavigate.setOnMouseClicked(event -> {
 			navigateShoeForm();
+		});
+	}
+	
+	public void navigateTransactionsView() {
+		transactionsView = new TransactionsView();
+		mainStage.setScene(transactionsView.scene);
+		transactionsView.backButton.setOnMouseClicked(event -> {
+			navigateShoeList();
 		});
 	}
 	

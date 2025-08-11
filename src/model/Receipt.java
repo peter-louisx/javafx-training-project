@@ -1,6 +1,8 @@
 package model;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Receipt extends Database {
 	
@@ -9,14 +11,39 @@ public class Receipt extends Database {
 	private int quantity;
 	private int totalPayment;
 	
-	public Receipt(String shoeCode, int quantity, int totalPayment) {
+	public Receipt(String id, String shoeCode, int quantity, int totalPayment) {
 		super();
-		this.id = createID();
-		System.out.println(id);
+		this.id = createID(id);
 		this.shoeCode = shoeCode;
 		this.quantity = quantity;
 		this.totalPayment = totalPayment;
 	}
+	
+	public Receipt() {};
+	
+	
+	public Receipt[] getAllReceipt() {
+		List<Receipt> receipts = new ArrayList<>();
+
+	    try {
+	        PreparedStatement query = db.prepareStatement("SELECT * FROM receipts");
+	        ResultSet rs = query.executeQuery();
+
+	        while (rs.next()) {
+	            receipts.add(new Receipt(
+	                rs.getString("id"),
+	                rs.getString("shoe_code"),
+	                rs.getInt("quantity"),
+	                rs.getInt("total_payment")
+	            ));
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return receipts.toArray(new Receipt[0]);
+	}
+
 	
 	public boolean insert() {
 	    try {
@@ -36,7 +63,8 @@ public class Receipt extends Database {
 	    }
 	}
 	
-	public String createID() {
+	public String createID(String id) {
+		if(!id.isEmpty()) return id;
 		return CodeGenerator.generateReceiptCode();
 	}
 
