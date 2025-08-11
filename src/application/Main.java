@@ -8,23 +8,47 @@ import view.*;
 
 
 public class Main extends Application {
+	private  Stage mainStage;
+	private  ShoeFormView shoeForm;
+	private  ShoesListView shoesList;
+	private static TransactionsView transactionsView = new TransactionsView();
+	
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-			BorderPane root = new BorderPane();
-			ShoeFormView shoeForm = new ShoeFormView();
-			ShoesListView shoesList = new ShoesListView();
-			TransactionsView transactionsView = new TransactionsView();
-			primaryStage.setScene(shoeForm.scene);
-			primaryStage.show();
-			
-			
-			shoeForm.backButton.setOnMouseClicked(event -> {
-				primaryStage.setScene(shoesList.scene);
-			});
+			mainStage = primaryStage;
+			navigateShoeList();
+			mainStage.show();
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
+	}
+	
+	public void navigateShoeList() {
+		shoesList = new ShoesListView(shoe -> {
+	        navigateUpdateShoeForm(shoe.getCode());
+	    });
+		mainStage.setScene(shoesList.scene);
+		shoesList.shoeFormNavigate.setOnMouseClicked(event -> {
+			navigateShoeForm();
+		});
+	}
+	
+	
+	public void navigateShoeForm() {
+		shoeForm = new ShoeFormView();
+		mainStage.setScene(shoeForm.scene);
+		shoeForm.backButton.setOnMouseClicked(event -> {
+			navigateShoeList();
+		});
+	}
+	
+	public void navigateUpdateShoeForm(String code) {
+		shoeForm = new ShoeFormView(code);
+		mainStage.setScene(shoeForm.scene);
+		shoeForm.backButton.setOnMouseClicked(event -> {
+			navigateShoeList();
+		});
 	}
 	
 	public static void main(String[] args) {

@@ -1,5 +1,6 @@
 package view;
 import controller.ShoeController;
+import model.Shoe;
 import javafx.event.*;
 import javafx.geometry.*;
 import javafx.scene.Scene;
@@ -14,23 +15,39 @@ public class ShoeFormView implements EventHandler<ActionEvent>{
 	public BorderPane borderLayout; 
 	public GridPane gridLayout;
 	public Scene scene;
+	public String formType;
+	public String shoeCode;
 	
     public TextField modelInput = new TextField();
     public TextField brandInput = new TextField();
     public TextField colorInput = new TextField();
     public TextField priceInput = new TextField();
-    public Button saveButton = new Button("Save");
-    public Button backButton = new Button("Back");
+    public Button saveButton = new Button("Simpan");
+    public Button deleteButton = new Button("Hapus");
+    public Button backButton = new Button("Balik");
     
     public boolean successSubmit = false;
     
-    public ShoeController shoeController;
+    public ShoeController shoeController = new ShoeController();
 
 
 	public ShoeFormView() {
 		borderLayout = new BorderPane();
 		scene = new Scene(borderLayout,800,400);
-		shoeController = new ShoeController();
+		this.formType = "add";
+		initView();
+	}
+	
+	public ShoeFormView(String code) {
+		borderLayout = new BorderPane();
+		scene = new Scene(borderLayout,800,400);
+		this.formType = "update";
+		Shoe shoe = shoeController.getShoeByCode(code);
+		this.shoeCode = shoe.getCode();
+		modelInput.setText(shoe.getModel());
+		brandInput.setText(shoe.getBrand());
+		colorInput.setText(shoe.getColor());
+		priceInput.setText(String.valueOf(shoe.getPrice()));
 		initView();
 	}
 	
@@ -59,9 +76,15 @@ public class ShoeFormView implements EventHandler<ActionEvent>{
 		
 		saveButton.addEventHandler(ActionEvent.ACTION, this);
 		
-		
 		HBox formButtons = new HBox(10);
-		formButtons.getChildren().addAll(saveButton, backButton);
+		formButtons.getChildren().add(saveButton);
+		formButtons.getChildren().add(backButton);
+		
+		if(formType.equals("update")) {
+			formButtons.getChildren().add(deleteButton);
+			deleteButton.addEventHandler(ActionEvent.ACTION, this);
+		}
+		
 		titleContainer.getChildren().addAll(title);
 		titleContainer.setAlignment(Pos.CENTER);
 	
@@ -91,10 +114,20 @@ public class ShoeFormView implements EventHandler<ActionEvent>{
 			String brand = brandInput.getText();
 			String color = colorInput.getText();
 			int price =  Integer.parseInt(priceInput.getText());
-			shoeController.createShoe(model, brand, color, price);
-			modelInput.clear(); brandInput.clear(); colorInput.clear(); priceInput.clear();
+			
+			if(formType.equals("add")) {
+				shoeController.createShoe(model, brand, color, price);
+				modelInput.clear(); brandInput.clear(); colorInput.clear(); priceInput.clear();
+			} else {
+				shoeController.updateShoe(this.shoeCode, model, brand, color, price);
+			}
+			
 			successSubmit = true;
 			initView();
+		} else if(event.getSource() == deleteButton) {
+			shoeController.deleteShoe(this.shoeCode);
+			successSubmit = true;
+			backButton.fire();
 		}
 		
 	}

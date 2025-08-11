@@ -1,5 +1,7 @@
 package model;
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Shoe extends Database {
 	
@@ -23,6 +25,8 @@ public class Shoe extends Database {
 		this.code = code;
 		getShoeByCode(code);
 	}
+	
+	public Shoe() {};
 	
 	private String createCode(String code) {
 		if(!code.isBlank()) return code;
@@ -52,7 +56,7 @@ public class Shoe extends Database {
 	private void getShoeByCode(String code) {
 	    try {
 	        PreparedStatement query = db.prepareStatement(
-	            "SELECT * FROM products WHERE code = ?"
+	            "SELECT * FROM shoes WHERE code = ?"
 	        );
 	        query.setString(1, code);
 	        ResultSet rs = query.executeQuery();
@@ -68,6 +72,31 @@ public class Shoe extends Database {
 	        e.printStackTrace();
 	    }
 	}
+	
+	
+	public Shoe[] getAllShoes() {
+		List<Shoe> shoes = new ArrayList<>();
+
+	    try {
+	        PreparedStatement query = db.prepareStatement("SELECT * FROM shoes");
+	        ResultSet rs = query.executeQuery();
+
+	        while (rs.next()) {
+	            shoes.add(new Shoe(
+	                rs.getString("code"),
+	                rs.getString("model"),
+	                rs.getString("brand"),
+	                rs.getString("color"),
+	                rs.getInt("price")
+	            ));
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return shoes.toArray(new Shoe[0]);
+	}
+
 
 	
 	public boolean insert() {

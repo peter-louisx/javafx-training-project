@@ -9,15 +9,14 @@ public class Receipt extends Database {
 	private int quantity;
 	private int totalPayment;
 	
-	public Receipt(String id, String shoeCode, int quantity, int totalPayment) {
+	public Receipt(String shoeCode, int quantity, int totalPayment) {
 		super();
-		this.id = id;
 		this.shoeCode = shoeCode;
 		this.quantity = quantity;
 		this.totalPayment = totalPayment;
 	}
 	
-	private boolean insert() {
+	public boolean insert() {
 	    try {
 	        PreparedStatement query = db.prepareStatement(
 	            "INSERT INTO receipts (shoeCode, quantity, total_payment) VALUES (?, ?, ?)"
